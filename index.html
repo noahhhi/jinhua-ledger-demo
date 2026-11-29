@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d34">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="锦华新材重大事项台账演示，查看上市公司重大事项分类、报告时点与办理进度。">
+  <title>重大事项台账 · 锦华新材</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="rules.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M4 17V9l8-5 8 5v8l-8 4-8-4Z"/><path d="m4 9 8 5 8-5m-8 5v7M8 6.5l8 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8m-8 3h8m-8 3h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v15m0-15C9 3 5 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 4v6m0 4v6m7-16v10m0 4v2m7-16v2m0 4v10"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="8" r="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.4 4.8a1.8 1.8 0 0 1 3.2 0l7 12.3a1.8 1.8 0 0 1-1.6 2.7H5a1.8 1.8 0 0 1-1.6-2.7l7-12.3Z"/><path d="M12 9v4m0 3h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m8 0v6H5V5h6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M5 19l4-.8L20 7l-4-4L5 14l-.8 5.8Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6M4 5v6h6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="brand" data-route="overview" aria-label="锦华新材，返回工作台">
+        <span class="brand-icon"><svg class="icon"><use href="#i-brand"/></svg></span>
+        <span><strong>锦华新材</strong><small>证券事务工作台</small></span>
+      </button>
+      <nav class="nav" aria-label="主要导航">
+        <span class="nav-label">工作台</span>
+        <button data-route="overview" class="nav-item" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>工作总览</span></button>
+        <button data-route="ledger" class="nav-item"><svg class="icon"><use href="#i-list"/></svg><span>事项台账</span></button>
+        <button data-route="deadlines" class="nav-item"><svg class="icon"><use href="#i-calendar"/></svg><span>期限提醒</span><span class="nav-count" id="nav-count" hidden></span></button>
+        <span class="nav-label secondary-label">参考资料</span>
+        <button data-route="rules" class="nav-item"><svg class="icon"><use href="#i-book"/></svg><span>监管规则</span></button>
+        <button data-route="fields" class="nav-item"><svg class="icon"><use href="#i-sliders"/></svg><span>字段建议</span></button>
+      </nav>
+      <div class="side-note">
+        <span class="side-note-icon"><svg class="icon"><use href="#i-lock"/></svg></span>
+        <div><strong>公开评审版</strong><small>仅使用模拟事项</small></div>
+      </div>
+      <div class="company-line"><span class="company-dot"></span> 北交所 · 920015</div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar">
+        <div class="location"><span class="location-root">证券事务工作台</span><span class="location-divider" aria-hidden="true">/</span><span id="location-page">工作总览</span></div>
+        <div class="top-meta"><span class="preview-badge"><span></span>演示环境</span><span class="today" id="today"></span></div>
+      </header>
+      <div class="content">
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+          <div class="hero-art" aria-hidden="true"><span class="hero-orbit"></span><span class="hero-orbit"></span><span class="hero-orbit"></span><i></i><i></i><i></i></div>
+          <div class="hero-content">
+            <p class="hero-label"><span></span> 信息披露管理</p>
+            <h1 id="hero-title">重大事项台账</h1>
+            <p class="hero-copy">跟踪重大事项的内部报告、审议披露和后续进展。</p>
+          </div>
+          <div class="hero-action"><button class="button button-mint" data-action="new"><svg class="icon"><use href="#i-plus"/></svg>新建事项</button></div>
+        </section>
+        <section id="metrics" class="metrics" aria-label="事项统计"></section>
+        <section id="work"></section>
+        <footer class="page-footer"><span>浙江锦华新材料股份有限公司 · 证券事务工作台演示</span><button class="text-button" data-action="reset"><svg class="icon"><use href="#i-reset"/></svg>恢复示例数据</button></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="detail-dialog" class="dialog drawer" aria-labelledby="detail-title"></dialog>
+  <dialog id="editor-dialog" class="dialog editor" aria-labelledby="editor-title"></dialog>
+  <dialog id="reset-dialog" class="dialog confirm-dialog" aria-labelledby="reset-title">
+    <div class="dialog-head"><h2 id="reset-title">恢复示例数据</h2><button class="icon-button" data-action="close" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="dialog-body"><p>此浏览器中的演示修改将被清除，台账会重新载入模拟事项。</p></div>
+    <div class="dialog-foot"><button class="button button-outline" data-action="close">取消</button><button class="button button-primary" data-action="confirm-reset">确认恢复</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
